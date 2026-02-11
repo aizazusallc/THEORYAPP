@@ -6,11 +6,11 @@ import Constants from 'expo-constants';
 const getBaseUrl = () => {
   // For web, check if we're on localhost (development)
   if (typeof window !== 'undefined' && window.location) {
-    const { protocol, hostname, port } = window.location;
+    const { hostname } = window.location;
     
-    // If running on localhost, use same origin (proxy handles /api)
+    // If running on localhost, connect directly to backend on port 8001
     if (hostname === 'localhost' || hostname === '127.0.0.1') {
-      return `${protocol}//${hostname}${port ? ':' + port : ''}`;
+      return 'http://localhost:8001';
     }
   }
   
