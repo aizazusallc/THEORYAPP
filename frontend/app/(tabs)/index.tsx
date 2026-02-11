@@ -154,28 +154,40 @@ export default function HomeScreen() {
 
         {/* Quick Actions */}
         <View style={styles.quickActions}>
-          <TouchableOpacity style={styles.quickAction}>
+          <TouchableOpacity 
+            style={styles.quickAction}
+            onPress={() => router.push('/practice?mode=wrong&title=Wrong%20Questions')}
+          >
             <View style={[styles.quickActionIcon, { backgroundColor: '#FFEBEE' }]}>
               <Ionicons name="close-circle" size={24} color="#FF3B30" />
             </View>
             <Text style={styles.quickActionText}>Wrong{"\n"}Questions</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.quickAction}>
+          <TouchableOpacity 
+            style={styles.quickAction}
+            onPress={() => router.push('/practice?mode=bookmarked&title=Bookmarked')}
+          >
             <View style={[styles.quickActionIcon, { backgroundColor: '#FFF3E0' }]}>
               <Ionicons name="bookmark" size={24} color="#FF9500" />
             </View>
             <Text style={styles.quickActionText}>Book-{"\n"}marked</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.quickAction}>
+          <TouchableOpacity 
+            style={styles.quickAction}
+            onPress={() => router.push('/test?mode=daily&title=Daily%20Mini%20Test&timeLimit=5')}
+          >
             <View style={[styles.quickActionIcon, { backgroundColor: '#E8F5E9' }]}>
               <Ionicons name="flash" size={24} color="#34C759" />
             </View>
             <Text style={styles.quickActionText}>Daily{"\n"}Mini Test</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.quickAction}>
+          <TouchableOpacity 
+            style={styles.quickAction}
+            onPress={() => router.push('/custom-test')}
+          >
             <View style={[styles.quickActionIcon, { backgroundColor: '#E3F2FD' }]}>
               <Ionicons name="construct" size={24} color="#007AFF" />
             </View>
