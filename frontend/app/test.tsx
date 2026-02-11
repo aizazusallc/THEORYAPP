@@ -81,17 +81,26 @@ export default function TestScreen() {
 
   const loadData = async () => {
     try {
-      const queryParams: any = {};
-      if (subcategoryId) {
-        queryParams.subcategory_id = subcategoryId;
-      } else if (categoryId) {
-        queryParams.category_id = categoryId;
+      let questionsData: Question[] = [];
+      
+      if (mode === 'daily') {
+        // Load random questions for daily mini test
+        const res = await api.get('/questions/daily', { params: { limit: 10 } });
+        questionsData = res.data;
+      } else {
+        const queryParams: any = {};
+        if (subcategoryId) {
+          queryParams.subcategory_id = subcategoryId;
+        } else if (categoryId) {
+          queryParams.category_id = categoryId;
+        }
+        
+        const questionsRes = await api.get('/questions', { params: queryParams });
+        questionsData = questionsRes.data;
       }
       
-      const questionsRes = await api.get('/questions', { params: queryParams });
-      
       // Shuffle questions
-      const shuffled = questionsRes.data.sort(() => Math.random() - 0.5);
+      const shuffled = questionsData.sort(() => Math.random() - 0.5);
       
       // Shuffle options for each question
       const withShuffledOptions = shuffled.map((q: Question) => ({
@@ -101,11 +110,14 @@ export default function TestScreen() {
       
       setQuestions(withShuffledOptions);
 
-      const attemptRes = await api.post('/attempts', {
-        category_id: categoryId,
-        mode: isOfficial ? 'official' : 'test'
-      });
-      setAttemptId(attemptRes.data.id);
+      // Create attempt only if not daily mode or if we have valid IDs
+      if (categoryId || mode === 'daily') {
+        const attemptRes = await api.post('/attempts', {
+          category_id: categoryId || 'daily',
+          mode: mode === 'daily' ? 'daily' : (isOfficial ? 'official' : 'test')
+        });
+        setAttemptId(attemptRes.data.id);
+      }
     } catch (error) {
       console.error('Failed to load data:', error);
       Alert.alert('Error', 'Failed to load questions');
