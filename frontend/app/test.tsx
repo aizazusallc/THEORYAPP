@@ -24,6 +24,8 @@ export default function TestScreen() {
   const subcategoryName = params.subcategoryName as string;
   const timeLimit = parseInt(params.timeLimit as string) || 30;
   const isOfficial = params.isOfficial === 'true';
+  const mode = params.mode as string; // 'daily' for daily mini test
+  const title = params.title as string;
 
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -56,7 +58,7 @@ export default function TestScreen() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [categoryId, subcategoryId]);
+  }, [categoryId, subcategoryId, mode]);
 
   useEffect(() => {
     if (!isLoading && questions.length > 0) {
