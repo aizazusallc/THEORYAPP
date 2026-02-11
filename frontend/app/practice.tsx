@@ -21,6 +21,8 @@ export default function PracticeScreen() {
   const subcategoryId = params.subcategoryId as string;
   const categoryName = params.categoryName as string;
   const subcategoryName = params.subcategoryName as string;
+  const mode = params.mode as string; // 'wrong', 'bookmarked', or undefined for normal
+  const title = params.title as string;
 
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -32,20 +34,35 @@ export default function PracticeScreen() {
 
   useEffect(() => {
     loadData();
-  }, [categoryId, subcategoryId]);
+  }, [categoryId, subcategoryId, mode]);
 
   const loadData = async () => {
     try {
-      // Load questions - either by subcategory or by category
-      const queryParams: any = {};
-      if (subcategoryId) {
-        queryParams.subcategory_id = subcategoryId;
-      } else if (categoryId) {
-        queryParams.category_id = categoryId;
+      let questionsData: Question[] = [];
+      
+      if (mode === 'wrong') {
+        // Load wrong questions from user's history
+        const res = await api.get('/questions/wrong');
+        questionsData = res.data;
+      } else if (mode === 'bookmarked') {
+        // Load bookmarked questions
+        const res = await api.get('/questions/bookmarked');
+        questionsData = res.data;
+      } else {
+        // Normal mode - load by category/subcategory
+        const queryParams: any = {};
+        if (subcategoryId) {
+          queryParams.subcategory_id = subcategoryId;
+        } else if (categoryId) {
+          queryParams.category_id = categoryId;
+        }
+        
+        const res = await api.get('/questions', { params: queryParams });
+        questionsData = res.data;
       }
       
-      const questionsRes = await api.get('/questions', { params: queryParams });
-      const shuffled = questionsRes.data.sort(() => Math.random() - 0.5);
+      // Shuffle questions
+      const shuffled = questionsData.sort(() => Math.random() - 0.5);
       setQuestions(shuffled);
 
       // Load bookmarks
@@ -53,12 +70,14 @@ export default function PracticeScreen() {
       const bookmarkIds = new Set(bookmarksRes.data.map((b: any) => b.question_id));
       setBookmarks(bookmarkIds);
 
-      // Start attempt
-      const attemptRes = await api.post('/attempts', {
-        category_id: categoryId,
-        mode: 'practice'
-      });
-      setAttemptId(attemptRes.data.id);
+      // Start attempt only for normal mode
+      if (!mode && (categoryId || subcategoryId)) {
+        const attemptRes = await api.post('/attempts', {
+          category_id: categoryId,
+          mode: 'practice'
+        });
+        setAttemptId(attemptRes.data.id);
+      }
     } catch (error) {
       console.error('Failed to load data:', error);
       Alert.alert('Error', 'Failed to load questions');
