@@ -144,8 +144,11 @@ export default function HomeScreen() {
                 : 'Free Demo Access'}
             </Text>
           </View>
-          {user?.subscription_status !== 'premium' && (
-            <TouchableOpacity style={styles.upgradeButton}>
+          {user?.subscription_status !== 'premium' && user?.subscription_status !== 'yearly' && user?.subscription_status !== 'lifetime' && (
+            <TouchableOpacity 
+              style={styles.upgradeButton}
+              onPress={() => router.push('/subscription')}
+            >
               <Ionicons name="star" size={16} color="#FFF" />
               <Text style={styles.upgradeText}>Upgrade</Text>
             </TouchableOpacity>
