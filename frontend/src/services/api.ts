@@ -2,9 +2,19 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 
-// Get backend URL from environment with local fallback for development
+// Get backend URL - detect local development vs production
 const getBaseUrl = () => {
-  // Check for environment variable first
+  // For web, check if we're on localhost (development)
+  if (typeof window !== 'undefined' && window.location) {
+    const { protocol, hostname, port } = window.location;
+    
+    // If running on localhost, use same origin (proxy handles /api)
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      return `${protocol}//${hostname}${port ? ':' + port : ''}`;
+    }
+  }
+  
+  // For production or native, use environment variable
   const envUrl = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || 
                  process.env.EXPO_PUBLIC_BACKEND_URL;
   
@@ -12,17 +22,12 @@ const getBaseUrl = () => {
     return envUrl;
   }
   
-  // Fallback for local development
-  if (typeof window !== 'undefined' && window.location) {
-    const { protocol, hostname } = window.location;
-    // Use same origin for API calls (handled by proxy)
-    return `${protocol}//${hostname}`;
-  }
-  
+  // Last fallback
   return 'http://localhost:8001';
 };
 
 const BASE_URL = getBaseUrl();
+console.log('API Base URL:', BASE_URL);
 
 export const api = axios.create({
   baseURL: `${BASE_URL}/api`,
