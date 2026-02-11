@@ -1268,6 +1268,27 @@ async def verify_subscription(request: SubscriptionVerifyRequest, user: dict = D
         "message": "Subscription activated successfully"
     }
 
+@api_router.post("/subscription/create")
+async def create_subscription(
+    plan_id: str = "monthly",
+    user: dict = Depends(get_current_user)
+):
+    """Create a new subscription - placeholder for payment gateway integration"""
+    # This endpoint is a placeholder. In production, this will:
+    # 1. Create a Stripe/PayPal checkout session
+    # 2. Return the checkout URL for the user
+    # 3. Handle webhook callbacks to update subscription status
+    
+    # For now, return an error indicating payment integration is needed
+    raise HTTPException(
+        status_code=402,
+        detail={
+            "message": "Payment integration required",
+            "info": "Please integrate Stripe or PayPal to enable subscriptions. Add STRIPE_SECRET_KEY to your environment variables.",
+            "plan_id": plan_id
+        }
+    )
+
 @api_router.post("/subscription/restore")
 async def restore_subscription(user: dict = Depends(get_current_user)):
     """Restore subscription from app store"""
