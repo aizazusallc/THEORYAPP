@@ -597,6 +597,71 @@ async def get_question(question_id: str, user: dict = Depends(get_current_user))
         raise HTTPException(status_code=404, detail="Question not found")
     return Question(**question)
 
+@api_router.get("/questions/wrong", response_model=List[Question])
+async def get_wrong_questions(
+    limit: int = Query(default=50, le=200),
+    user: dict = Depends(get_current_user)
+):
+    """Get questions that the user answered incorrectly"""
+    # Get all attempts by user
+    attempts = await db.attempts.find({"user_id": user["id"]}).to_list(1000)
+    
+    wrong_question_ids = set()
+    for attempt in attempts:
+        answers = attempt.get("answers", [])
+        for answer in answers:
+            if not answer.get("is_correct", True):
+                wrong_question_ids.add(answer.get("question_id"))
+    
+    if not wrong_question_ids:
+        return []
+    
+    questions = await db.questions.find({
+        "id": {"$in": list(wrong_question_ids)},
+        "is_active": True
+    }).limit(limit).to_list(limit)
+    
+    return [Question(**q) for q in questions]
+
+@api_router.get("/questions/bookmarked", response_model=List[Question])
+async def get_bookmarked_questions(
+    limit: int = Query(default=50, le=200),
+    user: dict = Depends(get_current_user)
+):
+    """Get bookmarked questions for the user"""
+    bookmarks = await db.bookmarks.find({"user_id": user["id"]}).to_list(1000)
+    question_ids = [b["question_id"] for b in bookmarks]
+    
+    if not question_ids:
+        return []
+    
+    questions = await db.questions.find({
+        "id": {"$in": question_ids},
+        "is_active": True
+    }).limit(limit).to_list(limit)
+    
+    return [Question(**q) for q in questions]
+
+@api_router.get("/questions/daily", response_model=List[Question])
+async def get_daily_questions(
+    limit: int = Query(default=10, le=20),
+    user: dict = Depends(get_current_user)
+):
+    """Get random questions for daily mini test"""
+    import random
+    
+    query = {"is_active": True}
+    # For free users, only show demo questions
+    if user.get("subscription_status") == "free":
+        query["is_demo"] = True
+    
+    all_questions = await db.questions.find(query).to_list(500)
+    
+    # Randomly select questions
+    selected = random.sample(all_questions, min(limit, len(all_questions)))
+    
+    return [Question(**q) for q in selected]
+
 @api_router.post("/admin/questions", response_model=Question)
 async def create_question(question_data: QuestionCreate, admin: dict = Depends(get_admin_user)):
     question_dict = question_data.dict()
