@@ -44,6 +44,7 @@ export default function Categories() {
   const [showSubcategoryModal, setShowSubcategoryModal] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Partial<Category> | null>(null);
   const [editingSubcategory, setEditingSubcategory] = useState<Partial<Subcategory> | null>(null);
+  const [selectedLanguage, setSelectedLanguage] = useState('en'); // Language filter
 
   useEffect(() => {
     loadCategories();
