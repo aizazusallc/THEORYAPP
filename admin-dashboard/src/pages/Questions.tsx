@@ -65,6 +65,7 @@ export default function Questions() {
   const [showModal, setShowModal] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState<any>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState('en'); // Content language filter
   
   // Audio states
   const [questionAudio, setQuestionAudio] = useState<AudioItem[]>([]);
@@ -77,7 +78,7 @@ export default function Questions() {
 
   useEffect(() => {
     loadCategories();
-  }, []);
+  }, [selectedLanguage]); // Reload when language changes
 
   useEffect(() => {
     if (selectedCategoryId) {
@@ -93,10 +94,13 @@ export default function Questions() {
 
   const loadCategories = async () => {
     try {
-      const response = await api.get('/categories');
+      const response = await api.get(`/categories?language=${selectedLanguage}`);
       setCategories(response.data);
       if (response.data.length > 0) {
         setSelectedCategoryId(response.data[0].id);
+      } else {
+        setSelectedCategoryId('');
+        setSubcategories([]);
       }
     } catch (error) {
       console.error('Failed to load categories:', error);
@@ -105,7 +109,7 @@ export default function Questions() {
 
   const loadSubcategories = async (categoryId: string) => {
     try {
-      const response = await api.get(`/categories/${categoryId}/subcategories`);
+      const response = await api.get(`/categories/${categoryId}/subcategories?language=${selectedLanguage}`);
       setSubcategories(response.data);
       if (response.data.length > 0) {
         setSelectedSubcategoryId(response.data[0].id);
