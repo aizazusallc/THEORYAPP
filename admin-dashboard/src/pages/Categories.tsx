@@ -383,6 +383,19 @@ export default function Categories() {
                   rows={2}
                 />
               </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Language</label>
+                <select
+                  value={editingSubcategory?.language || selectedCategory?.language || 'en'}
+                  onChange={(e) => setEditingSubcategory({ ...editingSubcategory, language: e.target.value })}
+                  className="w-full px-3 py-2 border rounded-lg"
+                >
+                  {SUPPORTED_LANGUAGES.map(lang => (
+                    <option key={lang.code} value={lang.code}>{lang.name}</option>
+                  ))}
+                </select>
+                <p className="text-xs text-gray-500 mt-1">Should match parent category language</p>
+              </div>
               <button
                 onClick={handleSaveSubcategory}
                 className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2"
