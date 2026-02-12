@@ -24,12 +24,14 @@ interface Option {
 interface Category {
   id: string;
   name: string;
+  language: string;
 }
 
 interface Subcategory {
   id: string;
   category_id: string;
   name: string;
+  language: string;
 }
 
 interface AudioItem {
