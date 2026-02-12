@@ -270,6 +270,49 @@ export default function Questions() {
     return audios.length;
   };
 
+  // Image upload handlers
+  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>, target: 'question' | 'explanation' | { type: 'option', index: number }) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    // Validate file size (max 2MB)
+    if (file.size > 2 * 1024 * 1024) {
+      alert('Image size must be less than 2MB');
+      return;
+    }
+
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      alert('Please select an image file');
+      return;
+    }
+
+    // Convert to base64
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const base64 = e.target?.result as string;
+      
+      if (target === 'question') {
+        setEditingQuestion({ ...editingQuestion, image_base64: base64 });
+      } else if (target === 'explanation') {
+        setEditingQuestion({ ...editingQuestion, explanation_image_base64: base64 });
+      } else if (target.type === 'option') {
+        updateOption(target.index, { image_base64: base64 });
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const removeImage = (target: 'question' | 'explanation' | { type: 'option', index: number }) => {
+    if (target === 'question') {
+      setEditingQuestion({ ...editingQuestion, image_base64: null });
+    } else if (target === 'explanation') {
+      setEditingQuestion({ ...editingQuestion, explanation_image_base64: null });
+    } else if (target.type === 'option') {
+      updateOption(target.index, { image_base64: null });
+    }
+  };
+
   return (
     <div>
       <input
