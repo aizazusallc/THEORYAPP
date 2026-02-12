@@ -48,7 +48,7 @@ export default function Categories() {
 
   useEffect(() => {
     loadCategories();
-  }, []);
+  }, [selectedLanguage]); // Reload when language changes
 
   const loadCategories = async () => {
     try {
