@@ -52,11 +52,14 @@ export default function Categories() {
 
   const loadCategories = async () => {
     try {
-      const response = await api.get('/categories');
+      const response = await api.get(`/categories?language=${selectedLanguage}`);
       setCategories(response.data);
       if (response.data.length > 0) {
         setSelectedCategory(response.data[0]);
         loadSubcategories(response.data[0].id);
+      } else {
+        setSelectedCategory(null);
+        setSubcategories([]);
       }
     } catch (error) {
       console.error('Failed to load categories:', error);
