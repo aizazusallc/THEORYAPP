@@ -512,8 +512,14 @@ async def update_preferences(updates: UserPreferencesUpdate, user: dict = Depend
 # ==================== CATEGORIES ====================
 
 @api_router.get("/categories", response_model=List[Category])
-async def get_categories(user: dict = Depends(get_current_user)):
-    categories = await db.categories.find({"is_active": True}).sort("order", 1).to_list(100)
+async def get_categories(
+    user: dict = Depends(get_current_user),
+    language: str = 'en'  # Language filter parameter
+):
+    categories = await db.categories.find({
+        "is_active": True,
+        "language": language
+    }).sort("order", 1).to_list(100)
     return [Category(**cat) for cat in categories]
 
 @api_router.get("/categories/{category_id}", response_model=Category)
