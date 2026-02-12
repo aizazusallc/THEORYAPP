@@ -235,12 +235,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Home/Practice Screen"
-    - "Question Functionality"
-  stuck_tasks:
-    - "Home/Practice Screen"
-    - "Test Mode"
-    - "Question Functionality"
+    - "Login/Registration Flow"
+    - "Main Navigation & Tabs"
+    - "Progress Screen"
+    - "Profile/Settings Screen"
+  stuck_tasks: []
   test_all: true
   test_priority: "high_first"
 
