@@ -35,8 +35,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const response = await api.post('/auth/login', { email, password });
       const { access_token, user } = response.data;
       
-      await AsyncStorage.setItem('token', access_token);
-      await AsyncStorage.setItem('user', JSON.stringify(user));
+      await storage.setItem('token', access_token);
+      await storage.setItem('user', JSON.stringify(user));
       
       set({ user, token: access_token, isAuthenticated: true, isLoading: false });
     } catch (error: any) {
@@ -49,8 +49,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const response = await api.post('/auth/register', { email, password, name });
       const { access_token, user } = response.data;
       
-      await AsyncStorage.setItem('token', access_token);
-      await AsyncStorage.setItem('user', JSON.stringify(user));
+      await storage.setItem('token', access_token);
+      await storage.setItem('user', JSON.stringify(user));
       
       set({ user, token: access_token, isAuthenticated: true, isLoading: false });
     } catch (error: any) {
@@ -59,15 +59,15 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   logout: async () => {
-    await AsyncStorage.removeItem('token');
-    await AsyncStorage.removeItem('user');
+    await storage.removeItem('token');
+    await storage.removeItem('user');
     set({ user: null, token: null, isAuthenticated: false });
   },
 
   loadStoredAuth: async () => {
     try {
-      const token = await AsyncStorage.getItem('token');
-      const userStr = await AsyncStorage.getItem('user');
+      const token = await storage.getItem('token');
+      const userStr = await storage.getItem('user');
       
       if (token && userStr) {
         const user = JSON.parse(userStr);
@@ -82,6 +82,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   updateUser: (user: User) => {
     set({ user });
-    AsyncStorage.setItem('user', JSON.stringify(user));
+    storage.setItem('user', JSON.stringify(user));
   },
 }));
