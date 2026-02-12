@@ -348,15 +348,36 @@ export default function Questions() {
       <div className="bg-white rounded-xl p-4 shadow-sm mb-6">
         <div className="flex gap-4 flex-wrap">
           <div className="flex-1 min-w-[200px]">
+            <label className="block text-sm font-medium text-gray-700 mb-1">Content Language</label>
+            <select
+              value={selectedLanguage}
+              onChange={(e) => {
+                setSelectedLanguage(e.target.value);
+                setSelectedCategoryId('');
+                setSelectedSubcategoryId('');
+              }}
+              className="w-full px-3 py-2 border rounded-lg bg-blue-50 font-medium"
+            >
+              {SUPPORTED_LANGUAGES.map(lang => (
+                <option key={lang.code} value={lang.code}>{lang.name}</option>
+              ))}
+            </select>
+          </div>
+          <div className="flex-1 min-w-[200px]">
             <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
             <select
               value={selectedCategoryId}
               onChange={(e) => setSelectedCategoryId(e.target.value)}
               className="w-full px-3 py-2 border rounded-lg"
+              disabled={!categories.length}
             >
-              {categories.map((cat) => (
-                <option key={cat.id} value={cat.id}>{cat.name}</option>
-              ))}
+              {categories.length === 0 ? (
+                <option value="">No categories for this language</option>
+              ) : (
+                categories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>{cat.name}</option>
+                ))
+              )}
             </select>
           </div>
           <div className="flex-1 min-w-[200px]">
@@ -365,10 +386,15 @@ export default function Questions() {
               value={selectedSubcategoryId}
               onChange={(e) => setSelectedSubcategoryId(e.target.value)}
               className="w-full px-3 py-2 border rounded-lg"
+              disabled={!subcategories.length}
             >
-              {subcategories.map((sub) => (
-                <option key={sub.id} value={sub.id}>{sub.name}</option>
-              ))}
+              {subcategories.length === 0 ? (
+                <option value="">No subcategories available</option>
+              ) : (
+                subcategories.map((sub) => (
+                  <option key={sub.id} value={sub.id}>{sub.name}</option>
+                ))
+              )}
             </select>
           </div>
           <div className="flex-1 min-w-[200px]">
