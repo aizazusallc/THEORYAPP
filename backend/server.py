@@ -113,6 +113,7 @@ class CategoryCreate(BaseModel):
     order: int = 0
     is_active: bool = True
     is_premium: bool = False  # Require subscription to access
+    language: str = 'en'  # Language code (en, ga, pl, etc.)
 
 class Category(CategoryCreate):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
