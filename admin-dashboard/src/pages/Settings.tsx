@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Settings, Save, Plus, Trash2, Edit2, X, FileText, Shield, HelpCircle, MessageSquare, Check } from 'lucide-react';
+import { Settings as SettingsIcon, Save, Plus, Trash2, Edit2, X, FileText, Shield, HelpCircle, MessageSquare, Check } from 'lucide-react';
 import api from '../services/api';
 
 interface FAQ {
