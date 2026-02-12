@@ -1,6 +1,6 @@
 import { Audio } from 'expo-av';
 import { api } from './api';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { storage } from '../utils/storage';
 
 class AudioService {
   private sound: Audio.Sound | null = null;
@@ -14,7 +14,7 @@ class AudioService {
   }
 
   async getAudioLanguage(): Promise<string> {
-    const prefs = await AsyncStorage.getItem('preferences');
+    const prefs = await storage.getItem('preferences');
     if (prefs) {
       const parsed = JSON.parse(prefs);
       return parsed.audio_language_code || 'en';
@@ -82,6 +82,16 @@ class AudioService {
       return response.data.languages || [];
     } catch (error) {
       return [];
+    }
+  }
+
+  async isAudioAvailableForCurrentLanguage(entityType: string, entityId: string): Promise<boolean> {
+    try {
+      const availableLanguages = await this.checkAudioAvailable(entityType, entityId);
+      const currentLanguage = await this.getAudioLanguage();
+      return availableLanguages.includes(currentLanguage);
+    } catch (error) {
+      return false;
     }
   }
 }
