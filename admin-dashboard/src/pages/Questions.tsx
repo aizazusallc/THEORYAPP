@@ -419,8 +419,22 @@ export default function Questions() {
                   </div>
                   <div className="flex gap-1 ml-4">
                     <button
-                      onClick={() => {
+                      onClick={async () => {
                         setEditingQuestion(question);
+                        
+                        // Load audio data for the question
+                        setQuestionAudio(question.question_audio || []);
+                        setExplanationAudio(question.explanation_audio || []);
+                        
+                        // Load audio for options
+                        const optionAudiosData: any = {};
+                        question.options?.forEach((opt: any, index: number) => {
+                          if (opt.option_audio) {
+                            optionAudiosData[index] = opt.option_audio;
+                          }
+                        });
+                        setOptionAudios(optionAudiosData);
+                        
                         setShowModal(true);
                       }}
                       className="p-2 hover:bg-gray-100 rounded"
