@@ -210,6 +210,18 @@ frontend:
         - agent: "testing"
         - comment: "✅ Profile screen displays correctly showing Admin user info, Free Plan status, Audio Settings (Language: English, Speed: 1x), Appearance settings (Dark Mode: Off, Large Text: Off), Subscription section with Upgrade to Premium option, and Support section with Help Center, Contact Us, Terms & Privacy"
 
+  - task: "Logout Functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/profile.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "SPECIFIC LOGOUT TESTING REQUESTED: Need to test logout button click, confirmation dialog, logout confirmation, redirect to login screen, session clearing, and re-login capability. Testing with test@test.com/test123 credentials."
+
   - task: "Question Functionality"
     implemented: true
     working: true
