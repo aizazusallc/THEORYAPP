@@ -521,6 +521,54 @@ async def update_preferences(updates: UserPreferencesUpdate, user: dict = Depend
     prefs = await db.user_preferences.find_one({"user_id": user["id"]})
     return UserPreferences(**prefs)
 
+# ==================== LANGUAGES ====================
+
+@api_router.get("/languages", response_model=List[Language])
+async def get_languages(is_active: bool = True):
+    """Get all available languages"""
+    query = {"is_active": is_active} if is_active is not None else {}
+    languages = await db.languages.find(query).sort("order", 1).to_list(100)
+    return [Language(**lang) for lang in languages]
+
+@api_router.post("/admin/languages", response_model=Language)
+async def create_language(language: LanguageCreate, user: dict = Depends(get_current_user)):
+    """Create a new language (admin only)"""
+    # Check if language code already exists
+    existing = await db.languages.find_one({"code": language.code})
+    if existing:
+        raise HTTPException(status_code=400, detail="Language code already exists")
+    
+    lang = Language(**language.dict())
+    await db.languages.insert_one(lang.dict())
+    return lang
+
+@api_router.put("/admin/languages/{language_id}", response_model=Language)
+async def update_language(language_id: str, language: LanguageCreate, user: dict = Depends(get_current_user)):
+    """Update a language (admin only)"""
+    result = await db.languages.update_one(
+        {"id": language_id},
+        {"$set": language.dict()}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Language not found")
+    
+    updated = await db.languages.find_one({"id": language_id})
+    return Language(**updated)
+
+@api_router.delete("/admin/languages/{language_id}")
+async def delete_language(language_id: str, user: dict = Depends(get_current_user)):
+    """Delete a language (admin only)"""
+    # Check if language is in use
+    categories_count = await db.categories.count_documents({"language": (await db.languages.find_one({"id": language_id}))["code"]})
+    if categories_count > 0:
+        raise HTTPException(status_code=400, detail=f"Cannot delete language. {categories_count} categories are using it.")
+    
+    result = await db.languages.delete_one({"id": language_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Language not found")
+    
+    return {"message": "Language deleted successfully"}
+
 # ==================== CATEGORIES ====================
 
 @api_router.get("/categories", response_model=List[Category])
