@@ -16,6 +16,7 @@ interface Question {
 interface Option {
   id: string;
   text: string;
+  image_base64?: string | null;
   is_correct: boolean;
   order: number;
 }
