@@ -247,12 +247,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Login/Registration Flow"
-    - "Main Navigation & Tabs"
-    - "Progress Screen"
-    - "Profile/Settings Screen"
+    - "Logout Functionality"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
   - task: "Admin Panel Testing"
