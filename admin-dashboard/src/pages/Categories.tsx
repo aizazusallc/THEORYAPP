@@ -306,6 +306,18 @@ export default function Categories() {
                   <option value="official">Official</option>
                 </select>
               </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Language</label>
+                <select
+                  value={editingCategory?.language || 'en'}
+                  onChange={(e) => setEditingCategory({ ...editingCategory, language: e.target.value })}
+                  className="w-full px-3 py-2 border rounded-lg"
+                >
+                  {SUPPORTED_LANGUAGES.map(lang => (
+                    <option key={lang.code} value={lang.code}>{lang.name}</option>
+                  ))}
+                </select>
+              </div>
               {(editingCategory?.mode === 'test' || editingCategory?.mode === 'official') && (
                 <>
                   <div>
