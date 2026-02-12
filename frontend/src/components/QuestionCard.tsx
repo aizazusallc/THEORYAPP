@@ -110,7 +110,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
         {question.image_base64 && (
           <Image
-            source={{ uri: `data:image/png;base64,${question.image_base64}` }}
+            source={{ uri: question.image_base64.startsWith('data:') ? question.image_base64 : `data:image/png;base64,${question.image_base64}` }}
             style={styles.questionImage}
             resizeMode="contain"
           />
