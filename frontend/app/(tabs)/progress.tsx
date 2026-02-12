@@ -112,7 +112,7 @@ export default function ProgressScreen() {
               <View style={[styles.resultDot, { backgroundColor: '#FF3B30' }]} />
               <Text style={styles.resultLabel}>Incorrect</Text>
               <Text style={[styles.resultValue, { color: '#FF3B30' }]}>
-                {(summary?.total_questions_answered || 0) - (summary?.total_correct || 0)}
+                {Math.max((summary?.total_questions_answered || 0) - (summary?.total_correct || 0), 0)}
               </Text>
             </View>
             <View style={styles.resultDivider} />
