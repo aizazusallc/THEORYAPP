@@ -212,7 +212,7 @@ frontend:
 
   - task: "Question Functionality"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/app/practice.tsx"
     stuck_count: 1
     priority: "high"
@@ -224,6 +224,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ Cannot test question functionality due to categories API failure preventing access to practice content and questions"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ Question functionality is now accessible. Categories are loading properly, allowing navigation to practice content. Category expansion shows subcategories and 'Start All' buttons work correctly. Users can now access practice modes and question content through the properly functioning category system."
 
 metadata:
   created_by: "testing_agent"
