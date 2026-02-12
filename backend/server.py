@@ -102,6 +102,18 @@ class UserPreferencesUpdate(BaseModel):
     audio_speed: Optional[float] = None
     notifications_enabled: Optional[bool] = None
 
+# Language Models
+class LanguageCreate(BaseModel):
+    code: str  # e.g., 'en', 'ga', 'pl'
+    name: str  # e.g., 'English', 'Irish (Gaeilge)', 'Polish'
+    native_name: str  # e.g., 'English', 'Gaeilge', 'Polski'
+    is_active: bool = True
+    order: int = 0
+
+class Language(LanguageCreate):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
 # Category Models
 class CategoryCreate(BaseModel):
     name: str
