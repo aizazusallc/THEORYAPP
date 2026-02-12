@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,8 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  Platform,
+  Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,27 +18,40 @@ export default function ProfileScreen() {
   const router = useRouter();
   const { user, logout } = useAuthStore();
   const { preferences } = usePreferencesStore();
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   const currentLanguage = SUPPORTED_LANGUAGES.find(
     (lang) => lang.code === preferences?.audio_language_code
   );
 
-  const handleLogout = async () => {
-    Alert.alert(
-      'Logout',
-      'Are you sure you want to log out?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { 
-          text: 'Logout', 
-          style: 'destructive', 
-          onPress: async () => {
-            await logout();
-            router.replace('/(auth)/login');
-          }
-        },
-      ]
-    );
+  const handleLogout = () => {
+    if (Platform.OS === 'web') {
+      // For web, use custom modal
+      setShowLogoutModal(true);
+    } else {
+      // For mobile, use native Alert
+      Alert.alert(
+        'Logout',
+        'Are you sure you want to log out?',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { 
+            text: 'Logout', 
+            style: 'destructive', 
+            onPress: async () => {
+              await logout();
+              router.replace('/(auth)/login');
+            }
+          },
+        ]
+      );
+    }
+  };
+
+  const confirmLogout = async () => {
+    setShowLogoutModal(false);
+    await logout();
+    router.replace('/(auth)/login');
   };
 
   const SettingItem = ({
