@@ -141,7 +141,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 <Text style={styles.optionText}>{option.text}</Text>
                 {option.image_base64 && (
                   <Image
-                    source={{ uri: `data:image/png;base64,${option.image_base64}` }}
+                    source={{ uri: option.image_base64.startsWith('data:') ? option.image_base64 : `data:image/png;base64,${option.image_base64}` }}
                     style={styles.optionImage}
                     resizeMode="contain"
                   />
