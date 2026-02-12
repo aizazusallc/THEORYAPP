@@ -70,7 +70,7 @@ export default function Categories() {
 
   const loadSubcategories = async (categoryId: string) => {
     try {
-      const response = await api.get(`/categories/${categoryId}/subcategories`);
+      const response = await api.get(`/categories/${categoryId}/subcategories?language=${selectedLanguage}`);
       setSubcategories(response.data);
     } catch (error) {
       console.error('Failed to load subcategories:', error);
