@@ -8,11 +8,6 @@ const PORT = 3002;
 // Serve admin panel static files at /admin route
 app.use('/admin', express.static(path.join(__dirname, 'admin-dashboard/dist')));
 
-// Handle admin panel routes (for React Router) - catch all admin routes
-app.get('/admin*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'admin-dashboard/dist/index.html'));
-});
-
 // Proxy API requests to backend
 app.use('/api', createProxyMiddleware({
   target: 'http://localhost:8001',
