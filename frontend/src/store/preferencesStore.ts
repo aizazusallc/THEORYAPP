@@ -56,15 +56,43 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
       // Try to load from local storage first for instant load
       const stored = await storage.getItem('preferences');
       if (stored) {
-        set({ preferences: JSON.parse(stored), isLoading: false });
+        const localPrefs = JSON.parse(stored);
+        set({ preferences: localPrefs, isLoading: false });
+        
+        // Sync with server in background without overwriting local immediately
+        try {
+          const response = await api.get('/preferences');
+          const serverPrefs = response.data;
+          
+          // Only update if server has newer data (based on updated_at timestamp)
+          if (serverPrefs.updated_at && localPrefs.updated_at) {
+            const serverDate = new Date(serverPrefs.updated_at);
+            const localDate = new Date(localPrefs.updated_at);
+            
+            if (serverDate > localDate) {
+              // Server is newer, use server data
+              await storage.setItem('preferences', JSON.stringify(serverPrefs));
+              set({ preferences: serverPrefs });
+            } else {
+              // Local is newer or same, keep local and update server
+              await api.patch('/preferences', localPrefs);
+            }
+          } else {
+            // No timestamp comparison possible, keep local
+            await api.patch('/preferences', localPrefs);
+          }
+        } catch (error) {
+          console.log('Could not sync with server, using local preferences');
+        }
+      } else {
+        // No local storage, fetch from server
+        const response = await api.get('/preferences');
+        const prefs = response.data;
+        await storage.setItem('preferences', JSON.stringify(prefs));
+        set({ preferences: prefs, isLoading: false });
       }
-      
-      // Then sync with server
-      const response = await api.get('/preferences');
-      const prefs = response.data;
-      await storage.setItem('preferences', JSON.stringify(prefs));
-      set({ preferences: prefs, isLoading: false });
     } catch (error) {
+      console.error('Failed to load preferences:', error);
       set({ isLoading: false });
     }
   },
