@@ -145,7 +145,7 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/app/(tabs)/index.tsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: false
     status_history:
@@ -155,6 +155,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ CRITICAL ISSUE: Categories not loading due to API authentication failure. Backend logs show 403 Forbidden for /api/categories requests after successful login. App shows loading spinner indefinitely. Quick actions (Wrong Questions, Bookmarked, Daily Mini Test, Custom Test) are visible but categories section fails to load."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CONFIRMED ISSUE: App gets stuck in loading state after login. While backend APIs work correctly (confirmed via direct testing), the frontend authentication flow has issues. The app shows a loading spinner indefinitely and cannot access home screen content. This appears to be a token storage/retrieval issue in the React Native web implementation."
 
   - task: "Test Mode"
     implemented: true
