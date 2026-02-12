@@ -1636,6 +1636,7 @@ class BulkImportQuestion(BaseModel):
     option_4: Optional[str] = None
     correct_option: int
     is_demo: bool = False
+    language: str = 'en'  # Language code for this question
 
 @api_router.post("/admin/bulk-import")
 async def bulk_import_questions(questions: List[BulkImportQuestion], admin: dict = Depends(get_admin_user)):
