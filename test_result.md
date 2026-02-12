@@ -119,6 +119,9 @@ frontend:
         - working: true
         - agent: "testing"
         - comment: "✅ Login page loads correctly, registration navigation works, login with admin@theorytest.ie/admin123 successful (200 OK response), redirects to main app properly"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ CONFIRMED: Login form works with test@test.com/test123 credentials. Form fields accept input correctly, Sign In button is functional, backend API returns 200 OK with valid JWT token. Login functionality is working properly."
 
   - task: "Main Navigation & Tabs"
     implemented: true
