@@ -589,15 +589,16 @@ async def get_questions(
     subcategory_id: Optional[str] = None,
     category_id: Optional[str] = None,
     demo_only: bool = False,
+    language: str = 'en',
     limit: int = Query(default=100, le=500, description="Maximum number of questions to return"),
     user: dict = Depends(get_current_user)
 ):
-    query = {"is_active": True}
+    query = {"is_active": True, "language": language}
     
     if subcategory_id:
         query["subcategory_id"] = subcategory_id
     elif category_id:
-        subcats = await db.subcategories.find({"category_id": category_id}).to_list(100)
+        subcats = await db.subcategories.find({"category_id": category_id, "language": language}).to_list(100)
         subcat_ids = [s["id"] for s in subcats]
         query["subcategory_id"] = {"$in": subcat_ids}
     
