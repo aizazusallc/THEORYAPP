@@ -167,6 +167,7 @@ class QuestionCreate(BaseModel):
     explanation_audio: Optional[List[QuestionAudio]] = None  # Audio for explanation
     is_active: bool = True
     is_demo: bool = False  # Available in demo mode
+    language: str = 'en'  # Language code for this question
 
 class Question(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
