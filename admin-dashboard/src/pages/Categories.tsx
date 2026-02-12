@@ -237,7 +237,7 @@ export default function Categories() {
             </h2>
             <button
               onClick={() => {
-                setEditingSubcategory({ name: '', description: '', order: 0, is_active: true });
+                setEditingSubcategory({ name: '', description: '', order: 0, is_active: true, language: selectedLanguage });
                 setShowSubcategoryModal(true);
               }}
               disabled={!selectedCategory}
