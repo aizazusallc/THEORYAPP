@@ -217,14 +217,17 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Login/Registration Flow"
-    - "Main Navigation & Tabs"
     - "Home/Practice Screen"
     - "Question Functionality"
-  stuck_tasks: []
+  stuck_tasks:
+    - "Home/Practice Screen"
+    - "Test Mode"
+    - "Question Functionality"
   test_all: true
   test_priority: "high_first"
 
 agent_communication:
     - agent: "testing"
     - message: "Starting comprehensive frontend testing for Theory Test Ireland app. Will test login flow, navigation, home screen, and all major functionalities using Playwright automation."
+    - agent: "testing"
+    - message: "CRITICAL ISSUE FOUND: Backend API authentication problem causing categories to not load. Login works (admin@theorytest.ie/admin123 successful), but subsequent API calls to /api/categories return 403 Forbidden. This blocks access to practice content, test modes, and question functionality. Frontend UI and navigation work perfectly, but core content cannot be accessed due to backend authentication middleware issue."
