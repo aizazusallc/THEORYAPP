@@ -653,6 +653,34 @@ export default function Questions() {
                               ))}
                             </div>
                           )}
+                          
+                          {/* Option Image Upload */}
+                          <div className="mt-3">
+                            <label className="text-xs font-medium text-gray-600">Option Image (Optional)</label>
+                            <div className="flex gap-2 items-center mt-1">
+                              <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) => handleImageUpload(e, { type: 'option', index })}
+                                className="text-sm"
+                              />
+                              {opt.image_base64 && (
+                                <button
+                                  onClick={() => removeImage({ type: 'option', index })}
+                                  className="text-red-600 hover:text-red-700 text-sm"
+                                >
+                                  <X size={16} />
+                                </button>
+                              )}
+                            </div>
+                            {opt.image_base64 && (
+                              <img
+                                src={opt.image_base64}
+                                alt={`Option ${String.fromCharCode(65 + index)}`}
+                                className="mt-2 max-w-xs h-24 object-contain border rounded"
+                              />
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
