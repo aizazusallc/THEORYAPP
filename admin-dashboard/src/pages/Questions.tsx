@@ -558,6 +558,34 @@ export default function Questions() {
                     ))}
                   </div>
                 )}
+                
+                {/* Explanation Image Upload */}
+                <div className="mt-3">
+                  <label className="text-xs font-medium text-gray-600">Explanation Image (Optional)</label>
+                  <div className="flex gap-2 items-center mt-1">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleImageUpload(e, 'explanation')}
+                      className="text-sm"
+                    />
+                    {editingQuestion.explanation_image_base64 && (
+                      <button
+                        onClick={() => removeImage('explanation')}
+                        className="text-red-600 hover:text-red-700 text-sm"
+                      >
+                        <X size={16} />
+                      </button>
+                    )}
+                  </div>
+                  {editingQuestion.explanation_image_base64 && (
+                    <img
+                      src={editingQuestion.explanation_image_base64}
+                      alt="Explanation"
+                      className="mt-2 max-w-xs h-32 object-contain border rounded"
+                    />
+                  )}
+                </div>
               </div>
 
               {/* Options with Audio */}
