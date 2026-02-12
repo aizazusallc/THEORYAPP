@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { api } from '../services/api';
+import { storage } from '../utils/storage';
 
 export interface UserPreferences {
   user_id: string;
