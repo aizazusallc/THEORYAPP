@@ -179,6 +179,7 @@ class Question(BaseModel):
     options: List[Option]
     is_active: bool = True
     is_demo: bool = False
+    language: str = 'en'  # Language code for this question
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
