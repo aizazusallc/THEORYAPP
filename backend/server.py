@@ -551,8 +551,16 @@ async def delete_category(category_id: str, admin: dict = Depends(get_admin_user
 # ==================== SUBCATEGORIES ====================
 
 @api_router.get("/categories/{category_id}/subcategories", response_model=List[Subcategory])
-async def get_subcategories(category_id: str, user: dict = Depends(get_current_user)):
-    subcategories = await db.subcategories.find({"category_id": category_id, "is_active": True}).sort("order", 1).to_list(100)
+async def get_subcategories(
+    category_id: str, 
+    user: dict = Depends(get_current_user),
+    language: str = 'en'
+):
+    subcategories = await db.subcategories.find({
+        "category_id": category_id, 
+        "is_active": True,
+        "language": language
+    }).sort("order", 1).to_list(100)
     return [Subcategory(**sub) for sub in subcategories]
 
 @api_router.post("/admin/subcategories", response_model=Subcategory)
