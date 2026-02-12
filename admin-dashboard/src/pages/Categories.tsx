@@ -148,7 +148,7 @@ export default function Categories() {
         </div>
         <button
           onClick={() => {
-            setEditingCategory({ name: '', description: '', mode: 'practice', order: 0, is_active: true });
+            setEditingCategory({ name: '', description: '', mode: 'practice', order: 0, is_active: true, language: 'en' });
             setShowCategoryModal(true);
           }}
           className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
