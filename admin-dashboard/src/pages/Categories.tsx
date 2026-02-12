@@ -150,16 +150,30 @@ export default function Categories() {
           <h1 className="text-3xl font-bold text-gray-900">Categories</h1>
           <p className="text-gray-500">Manage categories and subcategories</p>
         </div>
-        <button
-          onClick={() => {
-            setEditingCategory({ name: '', description: '', mode: 'practice', order: 0, is_active: true, language: 'en' });
-            setShowCategoryModal(true);
-          }}
-          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
-        >
-          <Plus size={20} />
-          Add Category
-        </button>
+        <div className="flex items-center gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Language Filter</label>
+            <select
+              value={selectedLanguage}
+              onChange={(e) => setSelectedLanguage(e.target.value)}
+              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+              {SUPPORTED_LANGUAGES.map(lang => (
+                <option key={lang.code} value={lang.code}>{lang.name}</option>
+              ))}
+            </select>
+          </div>
+          <button
+            onClick={() => {
+              setEditingCategory({ name: '', description: '', mode: 'practice', order: 0, is_active: true, language: selectedLanguage });
+              setShowCategoryModal(true);
+            }}
+            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+          >
+            <Plus size={20} />
+            Add Category
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-3 gap-6">
