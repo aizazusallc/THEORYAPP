@@ -15,7 +15,15 @@ function RootLayoutContent() {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    loadStoredAuth().finally(() => setIsReady(true));
+    async function initializeApp() {
+      await loadStoredAuth();
+      // Load preferences immediately after auth, regardless of route
+      if (isAuthenticated) {
+        await loadPreferences();
+      }
+      setIsReady(true);
+    }
+    initializeApp();
   }, []);
 
   useEffect(() => {
