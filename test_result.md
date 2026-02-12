@@ -101,3 +101,109 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "COMPREHENSIVE FRONTEND TESTING - Theory Test Ireland App - Test the entire frontend flow starting from login and check all functionalities"
+
+frontend:
+  - task: "Login/Registration Flow"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(auth)/login.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing setup - need to test login page loads, registration form, and login with admin@theorytest.ie/admin123"
+
+  - task: "Main Navigation & Tabs"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/_layout.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test tab navigation (Home, Progress, Profile) and check for console errors"
+
+  - task: "Home/Practice Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test categories loading, practice mode buttons, and Start Practice functionality"
+
+  - task: "Test Mode"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/test.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test test mode accessibility, timed test functionality, and custom test options"
+
+  - task: "Progress Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/progress.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to verify progress statistics display, analytics/charts rendering, and weak topics section"
+
+  - task: "Profile/Settings Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/profile.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test profile information display, settings options, subscription status, and logout functionality"
+
+  - task: "Question Functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/practice.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test question display, answer selection, explanations, bookmark functionality, and audio playback if available"
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+
+test_plan:
+  current_focus:
+    - "Login/Registration Flow"
+    - "Main Navigation & Tabs"
+    - "Home/Practice Screen"
+    - "Question Functionality"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "testing"
+    - message: "Starting comprehensive frontend testing for Theory Test Ireland app. Will test login flow, navigation, home screen, and all major functionalities using Playwright automation."
