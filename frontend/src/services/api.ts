@@ -37,13 +37,26 @@ export const api = axios.create({
 });
 
 // Add auth token to requests
-api.interceptors.request.use(async (config) => {
-  const token = await AsyncStorage.getItem('token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+api.interceptors.request.use(
+  async (config) => {
+    try {
+      const token = await AsyncStorage.getItem('token');
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+        console.log('Request with auth token:', config.url);
+      } else {
+        console.log('No auth token found for request:', config.url);
+      }
+    } catch (error) {
+      console.error('Error getting token from storage:', error);
+    }
+    return config;
+  },
+  (error) => {
+    console.error('Request interceptor error:', error);
+    return Promise.reject(error);
   }
-  return config;
-});
+);
 
 // Handle auth errors
 api.interceptors.response.use(
