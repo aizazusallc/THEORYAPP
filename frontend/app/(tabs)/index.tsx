@@ -12,11 +12,13 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { api } from '../../src/services/api';
 import { useAuthStore } from '../../src/store/authStore';
+import { usePreferencesStore } from '../../src/store/preferencesStore';
 import { Category, Subcategory } from '../../src/types';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { user } = useAuthStore();
+  const { preferences } = usePreferencesStore();
   const [categories, setCategories] = useState<Category[]>([]);
   const [subcategoriesMap, setSubcategoriesMap] = useState<Record<string, Subcategory[]>>({});
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
@@ -26,11 +28,12 @@ export default function HomeScreen() {
 
   useEffect(() => {
     loadCategories();
-  }, []);
+  }, [preferences?.audio_language_code]); // Reload when language changes
 
   const loadCategories = async () => {
     try {
-      const response = await api.get('/categories');
+      const language = preferences?.audio_language_code || 'en';
+      const response = await api.get(`/categories?language=${language}`);
       setCategories(response.data);
     } catch (error) {
       console.error('Failed to load categories:', error);
@@ -47,7 +50,8 @@ export default function HomeScreen() {
     
     setLoadingSubcategories(categoryId);
     try {
-      const response = await api.get(`/categories/${categoryId}/subcategories`);
+      const language = preferences?.audio_language_code || 'en';
+      const response = await api.get(`/categories/${categoryId}/subcategories?language=${language}`);
       setSubcategoriesMap(prev => ({
         ...prev,
         [categoryId]: response.data
