@@ -54,7 +54,7 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
   loadPreferences: async () => {
     try {
       // Try to load from local storage first for instant load
-      const stored = await AsyncStorage.getItem('preferences');
+      const stored = await storage.getItem('preferences');
       if (stored) {
         set({ preferences: JSON.parse(stored), isLoading: false });
       }
@@ -62,7 +62,7 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
       // Then sync with server
       const response = await api.get('/preferences');
       const prefs = response.data;
-      await AsyncStorage.setItem('preferences', JSON.stringify(prefs));
+      await storage.setItem('preferences', JSON.stringify(prefs));
       set({ preferences: prefs, isLoading: false });
     } catch (error) {
       set({ isLoading: false });
@@ -73,7 +73,7 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
     try {
       const response = await api.patch('/preferences', updates);
       const prefs = response.data;
-      await AsyncStorage.setItem('preferences', JSON.stringify(prefs));
+      await storage.setItem('preferences', JSON.stringify(prefs));
       set({ preferences: prefs });
     } catch (error) {
       console.error('Failed to update preferences:', error);
