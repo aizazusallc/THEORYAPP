@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, StyleSheet, ActivityIndicator, View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { audioService } from '../services/audioService';
+import { usePreferencesStore } from '../store/preferencesStore';
 
 interface AudioButtonProps {
   entityType: 'question' | 'option' | 'explanation';
@@ -21,14 +22,17 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isAvailable, setIsAvailable] = useState<boolean | null>(null);
+  
+  // Get current language from preferences store to trigger re-check when it changes
+  const { preferences } = usePreferencesStore();
 
   useEffect(() => {
     checkAvailability();
-  }, [entityType, entityId]);
+  }, [entityType, entityId, preferences?.audio_language_code]);
 
   const checkAvailability = async () => {
-    const languages = await audioService.checkAudioAvailable(entityType, entityId);
-    setIsAvailable(languages.length > 0);
+    const available = await audioService.isAudioAvailableForCurrentLanguage(entityType, entityId);
+    setIsAvailable(available);
   };
 
   const handlePress = async () => {
