@@ -127,6 +127,7 @@ class SubcategoryCreate(BaseModel):
     description: Optional[str] = None
     order: int = 0
     is_active: bool = True
+    language: str = 'en'  # Language code matching parent category
 
 class Subcategory(SubcategoryCreate):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
