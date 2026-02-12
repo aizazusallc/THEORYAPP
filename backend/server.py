@@ -1659,7 +1659,8 @@ async def bulk_import_questions(questions: List[BulkImportQuestion], admin: dict
                 text=q.text,
                 explanation_text=q.explanation_text,
                 options=options,
-                is_demo=q.is_demo
+                is_demo=q.is_demo,
+                language=q.language
             )
             await db.questions.insert_one(question.dict())
             imported += 1
