@@ -12,6 +12,7 @@ interface Category {
   icon: string;
   order: number;
   is_active: boolean;
+  language: string;
 }
 
 interface Subcategory {
@@ -21,7 +22,18 @@ interface Subcategory {
   description: string;
   order: number;
   is_active: boolean;
+  language: string;
 }
+
+const SUPPORTED_LANGUAGES = [
+  { code: 'en', name: 'English' },
+  { code: 'ga', name: 'Irish (Gaeilge)' },
+  { code: 'pl', name: 'Polish (Polski)' },
+  { code: 'ro', name: 'Romanian (Română)' },
+  { code: 'fr', name: 'French (Français)' },
+  { code: 'es', name: 'Spanish (Español)' },
+  { code: 'de', name: 'German (Deutsch)' },
+];
 
 export default function Categories() {
   const [categories, setCategories] = useState<Category[]>([]);
