@@ -256,6 +256,7 @@ export default function Questions() {
       explanation_text: '',
       is_active: true,
       is_demo: false,
+      language: selectedLanguage, // Set language from filter
       options: [
         { id: 'temp-1', text: '', is_correct: true, order: 0 },
         { id: 'temp-2', text: '', is_correct: false, order: 1 },
