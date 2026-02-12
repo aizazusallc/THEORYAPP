@@ -6,11 +6,16 @@ import { storage } from '../utils/storage';
 const getBaseUrl = () => {
   // For web, check if we're on localhost (development)
   if (typeof window !== 'undefined' && window.location) {
-    const { hostname } = window.location;
+    const { hostname, protocol, origin } = window.location;
     
     // If running on localhost, connect directly to backend on port 8001
     if (hostname === 'localhost' || hostname === '127.0.0.1') {
       return 'http://localhost:8001';
+    }
+    
+    // If on preview/production domain, use the same origin (backend is proxied)
+    if (hostname.includes('preview.emergentagent.com') || hostname.includes('emergent')) {
+      return origin; // Use same domain, backend is at /api
     }
   }
   
